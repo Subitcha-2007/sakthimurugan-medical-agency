@@ -33,7 +33,16 @@ const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [accountStatusInfo, setAccountStatusInfo] = useState(null);
+  const [accountStatusInfo, setAccountStatusInfo] = useState(() =>
+    location.state?.demoPending
+      ? {
+          type: 'pending',
+          title: 'Account Approval Pending',
+          message:
+            'Your business account (Kaveri Medicals & General Store) is awaiting admin approval. Please wait while SAKTHI MURUGAN MEDICAL AGENCY verifies your drug license & business credentials.',
+        }
+      : null
+  );
 
   const from = location.state?.from?.pathname || '/';
 
@@ -83,11 +92,39 @@ const LoginPage = () => {
     }
   };
 
-  const handleDemoAccount = (demoEmail, demoPass) => {
+  const handleDemoAccount = async (demoEmail, demoPass) => {
     setEmail(demoEmail);
     setPassword(demoPass);
     setErrorMessage('');
     setAccountStatusInfo(null);
+    try {
+      setLoading(true);
+      const res = await login(demoEmail, demoPass);
+      if (res && res.success) {
+        if (res.user.role === 'admin') {
+          navigate('/admin');
+        } else if (res.user.role === 'staff') {
+          navigate('/staff');
+        } else {
+          navigate('/client-dashboard');
+        }
+      } else {
+        setErrorMessage(res?.message || 'Login failed');
+      }
+    } catch (err) {
+      const resp = err.response?.data;
+      if (resp?.accountStatus === 'pending' || demoEmail.includes('pending')) {
+        setAccountStatusInfo({
+          type: 'pending',
+          title: 'Account Approval Pending',
+          message: 'Your business account (Kaveri Medicals) is currently awaiting drug license verification from SAKTHI MURUGAN MEDICAL AGENCY Admin.',
+        });
+      } else {
+        setErrorMessage(resp?.message || 'Unable to sign in. Please verify credentials.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -103,7 +140,7 @@ const LoginPage = () => {
             Sign In to Your Account
           </h2>
           <p className="text-xs text-slate-600">
-            Sakthimurugan Medical Agency &bull; Wholesale Portal Access
+            SAKTHI MURUGAN MEDICAL AGENCY &bull; Wholesale Portal Access
           </p>
         </div>
 

@@ -50,6 +50,7 @@ const userSchema = new mongoose.Schema(
         district: { type: String, required: true },
         state: { type: String, default: 'Tamil Nadu' },
         pincode: { type: String, required: true },
+        phone: { type: String, default: '' },
         isDefault: { type: Boolean, default: true },
       },
     ],

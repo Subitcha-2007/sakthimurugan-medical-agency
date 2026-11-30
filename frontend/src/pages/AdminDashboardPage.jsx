@@ -237,7 +237,7 @@ const AdminDashboardPage = () => {
             <span>Executive Admin Management Portal</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            SAKTHIMURUGAN MEDICAL AGENCY &bull; Control Hub
+            SAKTHI MURUGAN MEDICAL AGENCY &bull; Control Hub
           </h1>
           <p className="text-xs text-slate-300">
             Live operations: Client Approvals, Wholesale Orders, Inventory Radar, and Service Routes.

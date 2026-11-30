@@ -23,7 +23,7 @@ const invoiceSchema = new mongoose.Schema(
       required: true,
     },
     sellerDetails: {
-      companyName: { type: String, default: 'SAKTHIMURUGAN MEDICAL AGENCY' },
+      companyName: { type: String, default: 'SAKTHI MURUGAN MEDICAL AGENCY' },
       address: { type: String, default: '50, 1st Floor, Kamaraj Street, Erode, Tamil Nadu - 638001' },
       phone: { type: String, default: '9994446994, 9865730150' },
       email: { type: String, default: 'orders@sakthimuruganmedicals.com' },

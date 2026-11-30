@@ -82,7 +82,7 @@ const InvoicePage = () => {
             TAX INVOICE &bull; FORM 20B / 21B WHOLESALE MEDICINES
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-            SAKTHIMURUGAN MEDICAL AGENCY
+            SAKTHI MURUGAN MEDICAL AGENCY
           </h1>
           <p className="text-xs font-bold text-slate-700 mt-0.5">
             50, 1st Floor, Kamaraj Street, Erode, Tamil Nadu - 638001
@@ -188,7 +188,7 @@ const InvoicePage = () => {
             <h4 className="font-extrabold uppercase text-[10px] text-slate-500">Agency Bank Transfer Details (RTGS/NEFT):</h4>
             <div className="font-mono text-[11px] space-y-0.5 text-slate-800">
               <p><span className="text-slate-500 font-sans">Bank Name:</span> State Bank of India, Erode Main Branch</p>
-              <p><span className="text-slate-500 font-sans">Account Name:</span> SAKTHIMURUGAN MEDICAL AGENCY</p>
+              <p><span className="text-slate-500 font-sans">Account Name:</span> SAKTHI MURUGAN MEDICAL AGENCY</p>
               <p><span className="text-slate-500 font-sans">Current A/c No:</span> 3899201048821</p>
               <p><span className="text-slate-500 font-sans">IFSC Code:</span> SBIN0000837</p>
             </div>
@@ -228,7 +228,7 @@ const InvoicePage = () => {
           </div>
 
           <div className="text-right space-y-10">
-            <p className="font-bold text-slate-800">For SAKTHIMURUGAN MEDICAL AGENCY</p>
+            <p className="font-bold text-slate-800">For SAKTHI MURUGAN MEDICAL AGENCY</p>
             <div className="pt-8">
               <p className="font-bold text-slate-900">Authorized Signatory / Pharmacist</p>
               <p className="text-[10px] text-slate-400">Form 20B/21B Licensed Distributor</p>

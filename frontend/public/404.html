@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAKTHI MURUGAN MEDICAL AGENCY | Redirecting...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var isGithubIo = l.hostname.toLowerCase().endsWith('.github.io');
+        var segments = l.pathname.split('/').filter(Boolean);
+        var base = isGithubIo && segments.length > 0 ? '/' + segments[0] : '';
+        var routeParts = isGithubIo ? segments.slice(1) : segments;
+        var appRoute = '/' + routeParts.join('/');
+        var search = l.search || '';
+        var target = l.origin + base + '/#' + appRoute + search + (l.hash && l.hash !== '#/' ? l.hash.replace(/^#/, '') : '');
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>Redirecting to SAKTHI MURUGAN MEDICAL AGENCY...</p>
+      <a href="./">Click here to open the website</a>
+    </noscript>
+  </body>
+</html>

@@ -60,7 +60,7 @@ const Footer = () => {
                 SMA
               </div>
               <div>
-                <h3 className="text-lg font-extrabold text-white">SAKTHIMURUGAN MEDICAL AGENCY</h3>
+                <h3 className="text-lg font-extrabold text-white">SAKTHI MURUGAN MEDICAL AGENCY</h3>
                 <p className="text-xs text-medical-400 font-semibold uppercase">Wholesale Medicine Distribution</p>
               </div>
             </div>
@@ -141,10 +141,10 @@ const Footer = () => {
         {/* Regulatory Disclaimers & Copyright */}
         <div className="pt-8 text-xs text-slate-500 space-y-3">
           <p className="leading-relaxed">
-            <span className="font-semibold text-slate-400">Pharmaceutical Regulatory Notice:</span> Sakthimurugan Medical Agency is a licensed wholesale pharmaceutical distributor operating under Form 20B & 21B granted under the Drugs and Cosmetics Act, 1940 and Rules thereunder. Supplies are made strictly to licensed retail chemists, hospital pharmacies, registered medical practitioners, and authorized institutions holding valid drug licenses.
+            <span className="font-semibold text-slate-400">Pharmaceutical Regulatory Notice:</span> SAKTHI MURUGAN MEDICAL AGENCY is a licensed wholesale pharmaceutical distributor operating under Form 20B & 21B granted under the Drugs and Cosmetics Act, 1940 and Rules thereunder. Supplies are made strictly to licensed retail chemists, hospital pharmacies, registered medical practitioners, and authorized institutions holding valid drug licenses.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800/80 text-[11px]">
-            <p>&copy; {new Date().getFullYear()} SAKTHIMURUGAN MEDICAL AGENCY. All Rights Reserved. Erode, Tamil Nadu.</p>
+            <p>&copy; {new Date().getFullYear()} SAKTHI MURUGAN MEDICAL AGENCY. All Rights Reserved. Erode, Tamil Nadu.</p>
             <p className="flex items-center gap-4 text-slate-400">
               <span>GSTIN: 33AABCS1234F1Z8</span>
               <span>&bull;</span>

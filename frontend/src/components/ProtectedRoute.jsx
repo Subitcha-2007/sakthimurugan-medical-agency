@@ -79,7 +79,7 @@ const ProtectedRoute = ({ children, allowedRoles = [], requireApproval = false }
             </div>
           )}
           <p className="text-xs text-slate-500 mb-6">
-            Please contact Sakthimurugan Medical Agency support at <strong>9994446994</strong> or <strong>9865730150</strong> with your renewed drug license documentation.
+            Please contact SAKTHI MURUGAN MEDICAL AGENCY support at <strong>9994446994</strong> or <strong>9865730150</strong> with your renewed drug license documentation.
           </p>
         </div>
       );

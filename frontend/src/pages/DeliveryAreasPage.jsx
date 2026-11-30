@@ -69,7 +69,7 @@ const DeliveryAreasPage = () => {
             Proposed Service Regions & Serviced PIN Codes
           </h1>
           <p className="text-sm text-slate-200 leading-relaxed">
-            Sakthimurugan Medical Agency runs daily dedicated wholesale replenishment circuits across 4 prime medical districts in Western Tamil Nadu: <strong>Erode (Headquarters), Karur, Namakkal, and Salem</strong>.
+            SAKTHI MURUGAN MEDICAL AGENCY runs daily dedicated wholesale replenishment circuits across 4 prime medical districts in Western Tamil Nadu: <strong>Erode (Headquarters), Karur, Namakkal, and Salem</strong>.
           </p>
 
           <div className="pt-2">

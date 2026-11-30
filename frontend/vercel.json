@@ -1,0 +1,6 @@
+{
+  "name": "sakthimurugan-medical-agency",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/" }
+  ]
+}

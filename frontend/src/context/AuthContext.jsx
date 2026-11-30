@@ -63,6 +63,22 @@ export const AuthProvider = ({ children }) => {
     return res.data;
   };
 
+  const switchDemoUser = async (roleOrEmail) => {
+    let email = 'admin@sakthimurugan.com';
+    let password = 'Admin@123';
+    if (roleOrEmail === 'staff' || roleOrEmail === 'staff@sakthimurugan.com') {
+      email = 'staff@sakthimurugan.com';
+      password = 'Staff@123';
+    } else if (roleOrEmail === 'client' || roleOrEmail === 'client@muruganpharmacy.com') {
+      email = 'client@muruganpharmacy.com';
+      password = 'Client@123';
+    } else if (roleOrEmail === 'pending' || roleOrEmail === 'pending@kaverimedicals.com') {
+      email = 'pending@kaverimedicals.com';
+      password = 'Pending@123';
+    }
+    return await login(email, password);
+  };
+
   const logout = () => {
     setUser(null);
     setToken(null);
@@ -76,6 +92,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const isApprovedClient = user?.role === 'client' && user?.accountStatus === 'approved';
+  const isPendingClient = user?.role === 'client' && user?.accountStatus === 'pending';
   const isAdmin = user?.role === 'admin';
   const isStaff = user?.role === 'staff';
   const isOperationalStaff = isAdmin || isStaff;
@@ -89,8 +106,10 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        switchDemoUser,
         updateUserProfile,
         isApprovedClient,
+        isPendingClient,
         isAdmin,
         isStaff,
         isOperationalStaff,

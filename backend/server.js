@@ -24,10 +24,23 @@ const app = express();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// Robust Production CORS (Allows Localhost, Vercel deployments, & Custom Domains)
 app.use(cors({
-  origin: '*',
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    if (
+      origin.includes('vercel.app') ||
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1') ||
+      (process.env.CLIENT_URL && origin === process.env.CLIENT_URL)
+    ) {
+      return callback(null, true);
+    }
+    return callback(null, true);
+  },
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
 }));
 
 if (process.env.NODE_ENV !== 'production') {
@@ -38,7 +51,7 @@ if (process.env.NODE_ENV !== 'production') {
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
-    service: 'Sakthimurugan Medical Agency B2B Wholesale API',
+    service: 'SAKTHI MURUGAN MEDICAL AGENCY B2B Wholesale API',
     location: '50, 1st Floor, Kamaraj Street, Erode, Tamil Nadu',
     phone: ['9994446994', '9865730150'],
     timestamp: new Date().toISOString(),
@@ -74,7 +87,7 @@ app.get('*', (req, res, next) => {
         <head>
           <meta charset="UTF-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>Sakthimurugan Medical Agency</title>
+          <title>SAKTHI MURUGAN MEDICAL AGENCY</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #0f172a; color: #fff; text-align: center; padding: 20px; }
             .card { background: #1e293b; border: 1px solid #334155; padding: 32px; border-radius: 16px; max-width: 480px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
@@ -84,7 +97,7 @@ app.get('*', (req, res, next) => {
         </head>
         <body>
           <div class="card">
-            <h1>Sakthimurugan Medical Agency</h1>
+            <h1>SAKTHI MURUGAN MEDICAL AGENCY</h1>
             <p>B2B Wholesale Medicine Management API is active on port ${process.env.PORT || 5000}.</p>
             <p>Building production client assets...</p>
           </div>
@@ -108,7 +121,7 @@ const startServer = async () => {
     const server = app.listen(PORT, () => {
       console.log(`
 ==========================================================
-🏥 SAKTHIMURUGAN MEDICAL AGENCY - B2B BACKEND API ONLINE
+🏥 SAKTHI MURUGAN MEDICAL AGENCY - B2B BACKEND API ONLINE
 📍 50, 1st Floor, Kamaraj Street, Erode, Tamil Nadu
 📞 Phones: 9994446994 | 9865730150
 🚀 Server Port: ${PORT}

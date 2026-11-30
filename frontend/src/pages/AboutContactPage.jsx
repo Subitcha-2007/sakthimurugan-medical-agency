@@ -82,7 +82,7 @@ const AboutContactPage = () => {
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Sakthimurugan Medical Agency is a dedicated B2B wholesale pharmaceutical distributor based in Erode, Tamil Nadu. We bridge leading multinational and Indian drug manufacturers with regional retail chemists, community pharmacies, and healthcare institutions.
+            SAKTHI MURUGAN MEDICAL AGENCY is a dedicated B2B wholesale pharmaceutical distributor based in Erode, Tamil Nadu. We bridge leading multinational and Indian drug manufacturers with regional retail chemists, community pharmacies, and healthcare institutions.
           </p>
 
           {/* Target Customers */}

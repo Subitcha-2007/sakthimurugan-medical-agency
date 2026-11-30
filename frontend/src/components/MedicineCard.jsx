@@ -33,6 +33,10 @@ const MedicineCard = ({ medicine }) => {
         <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900 flex items-center justify-center relative">
           <img
             src={medicine.image || 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80'}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e2e8f0'/%3E%3Crect x='175' y='80' width='50' height='140' rx='10' fill='%230e8ee9'/%3E%3Crect x='130' y='125' width='140' height='50' rx='10' fill='%230e8ee9'/%3E%3C/svg%3E";
+            }}
             alt={medicine.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"

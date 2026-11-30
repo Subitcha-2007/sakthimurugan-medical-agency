@@ -42,7 +42,7 @@ const OrderSuccessPage = () => {
             Thank You for Your Order!
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Your pharmaceutical procurement order has been registered in the Sakthimurugan Medical Agency dispatch queue.
+            Your pharmaceutical procurement order has been registered in the SAKTHI MURUGAN MEDICAL AGENCY dispatch queue.
           </p>
         </div>
 

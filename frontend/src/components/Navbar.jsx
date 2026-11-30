@@ -27,7 +27,7 @@ import { useTheme } from '../context/ThemeContext';
 import PincodeCheckerModal from './PincodeCheckerModal';
 
 const Navbar = () => {
-  const { user, logout, isApprovedClient, isAdmin, isStaff, isOperationalStaff } = useAuth();
+  const { user, logout, switchDemoUser, isApprovedClient, isAdmin, isStaff, isOperationalStaff } = useAuth();
   const { totalItemsCount } = useCart();
   const { theme, toggleTheme, isDark } = useTheme();
   const navigate = useNavigate();
@@ -36,6 +36,7 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isDemoDropdownOpen, setIsDemoDropdownOpen] = useState(false);
   const [isPincodeModalOpen, setIsPincodeModalOpen] = useState(false);
 
   const handleSearchSubmit = (e) => {
@@ -87,16 +88,16 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-20 gap-4">
             
             {/* Logo & Brand Name */}
-            <Link to="/" className="flex items-center gap-3 flex-shrink-0 group">
+            <Link to="/" title="SAKTHI MURUGAN MEDICAL AGENCY" className="flex items-center gap-3 flex-shrink-0 group">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-medical-600 to-medical-800 flex items-center justify-center text-white shadow-md shadow-medical-600/20 group-hover:scale-105 transition-transform">
                 <Pill className="w-7 h-7 rotate-45" />
               </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">
-                  SAKTHIMURUGAN
+                  SAKTHI MURUGAN
                 </span>
                 <span className="text-[11px] font-bold tracking-wider text-medical-600 dark:text-medical-400 uppercase">
-                  Medical Agency &bull; Erode
+                  MEDICAL AGENCY &bull; Erode
                 </span>
               </div>
             </Link>
@@ -158,6 +159,99 @@ const Navbar = () => {
                   </span>
                 )}
               </Link>
+
+              {/* Instant 1-Click Demo Switcher */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setIsDemoDropdownOpen(!isDemoDropdownOpen)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200 border border-amber-300 dark:border-amber-700 rounded-xl transition shadow-sm"
+                  title="Switch between pre-seeded demo personas"
+                >
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                  <span className="hidden sm:inline">Demo Switcher</span>
+                  <span className="sm:hidden">Demo</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+                </button>
+
+                {isDemoDropdownOpen && (
+                  <div
+                    className="absolute right-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-2.5 z-50 animate-fade-in"
+                    onMouseLeave={() => setIsDemoDropdownOpen(false)}
+                  >
+                    <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider">⚡ Instant 1-Click Demo Login</p>
+                      <p className="text-[11px] text-slate-500">Tap any persona to log in automatically</p>
+                    </div>
+
+                    <div className="p-1 space-y-1">
+                      <button
+                        onClick={async () => {
+                          setIsDemoDropdownOpen(false);
+                          await switchDemoUser('admin');
+                          navigate('/admin');
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 flex items-center justify-between transition group"
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600">👑 Wholesale Admin</p>
+                          <p className="text-[10px] text-slate-500">Full control & approvals</p>
+                        </div>
+                        <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-bold">Admin</span>
+                      </button>
+
+                      <button
+                        onClick={async () => {
+                          setIsDemoDropdownOpen(false);
+                          await switchDemoUser('client');
+                          navigate('/client-dashboard');
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex items-center justify-between transition group"
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600">💊 Murugan Pharmacy</p>
+                          <p className="text-[10px] text-slate-500">Approved wholesale retailer</p>
+                        </div>
+                        <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">Approved</span>
+                      </button>
+
+                      <button
+                        onClick={async () => {
+                          setIsDemoDropdownOpen(false);
+                          await switchDemoUser('staff');
+                          navigate('/staff');
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/50 flex items-center justify-between transition group"
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-medical-600">📦 Warehouse Staff</p>
+                          <p className="text-[10px] text-slate-500">Packing & van logistics</p>
+                        </div>
+                        <span className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold">Staff</span>
+                      </button>
+
+                      <button
+                        onClick={async () => {
+                          setIsDemoDropdownOpen(false);
+                          try {
+                            await switchDemoUser('pending');
+                            navigate('/client-dashboard');
+                          } catch (err) {
+                            navigate('/login', { state: { demoPending: true } });
+                          }
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-amber-950/40 flex items-center justify-between transition group"
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600">⏳ Kaveri Medicals</p>
+                          <p className="text-[10px] text-slate-500">Pending KYC verification</p>
+                        </div>
+                        <span className="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold">Pending</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* User Profile / Auth Actions */}
               {user ? (
@@ -253,15 +347,15 @@ const Navbar = () => {
                 <div className="flex items-center gap-2">
                   <Link
                     to="/login"
-                    className="px-3.5 py-2 text-xs sm:text-sm font-semibold text-medical-700 dark:text-medical-300 hover:text-medical-800 bg-medical-50 dark:bg-medical-950/50 rounded-xl hover:bg-medical-100 transition"
+                    className="px-3 py-2 text-xs sm:text-sm font-bold text-medical-700 dark:text-medical-300 hover:text-medical-800 bg-medical-50 dark:bg-medical-950/50 rounded-xl hover:bg-medical-100 transition whitespace-nowrap"
                   >
-                    Login
+                    Sign In
                   </Link>
                   <Link
                     to="/register"
-                    className="hidden sm:inline-flex px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-medical-600 hover:bg-medical-700 rounded-xl shadow-sm hover:shadow transition"
+                    className="px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-medical-600 hover:bg-medical-700 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
                   >
-                    B2B Register
+                    Register Shop
                   </Link>
                 </div>
               )}
@@ -397,21 +491,49 @@ const Navbar = () => {
                   )}
                 </>
               ) : (
-                <div className="grid grid-cols-2 gap-2 pt-2">
-                  <Link
-                    to="/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-center py-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded-xl font-bold"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    to="/register"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-center py-2 bg-medical-600 text-white rounded-xl font-bold"
-                  >
-                    Register
-                  </Link>
+                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      to="/login"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-center py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded-xl font-bold text-xs"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      to="/register"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-center py-2.5 bg-medical-600 text-white rounded-xl font-bold text-xs"
+                    >
+                      Register Shop
+                    </Link>
+                  </div>
+
+                  <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider text-center pt-2">
+                    ⚡ Instant 1-Click Demo Login
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <button
+                      onClick={async () => {
+                        setIsMobileMenuOpen(false);
+                        await switchDemoUser('admin');
+                        navigate('/admin');
+                      }}
+                      className="p-2 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800 rounded-xl font-bold text-left"
+                    >
+                      👑 Demo Admin
+                    </button>
+                    <button
+                      onClick={async () => {
+                        setIsMobileMenuOpen(false);
+                        await switchDemoUser('client');
+                        navigate('/client-dashboard');
+                      }}
+                      className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 rounded-xl font-bold text-left"
+                    >
+                      💊 Demo Retailer
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

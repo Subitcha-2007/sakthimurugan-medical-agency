@@ -151,7 +151,7 @@ exports.createOrder = async (req, res, next) => {
       orderId: order.orderId,
       user: req.user._id,
       sellerDetails: {
-        companyName: 'SAKTHIMURUGAN MEDICAL AGENCY',
+        companyName: 'SAKTHI MURUGAN MEDICAL AGENCY',
         address: '50, 1st Floor, Kamaraj Street, Erode, Tamil Nadu - 638001',
         phone: '9994446994, 9865730150',
         email: 'orders@sakthimuruganmedicals.com',

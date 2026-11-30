@@ -175,8 +175,8 @@ const HomePage = () => {
                       SMA
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">SAKTHIMURUGAN</h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Medical Agency &bull; Central Hub</p>
+                      <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">SAKTHI MURUGAN</h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">MEDICAL AGENCY &bull; Central Hub</p>
                     </div>
                   </div>
                   <span className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold rounded-full border border-emerald-200 dark:border-emerald-800">
@@ -373,7 +373,7 @@ const HomePage = () => {
                 Proposed Service Regions
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Sakthimurugan Medical Agency operates daily distribution routes covering prime commercial, industrial, and hospital centers across 4 key Western Tamil Nadu districts:
+                SAKTHI MURUGAN MEDICAL AGENCY operates daily distribution routes covering prime commercial, industrial, and hospital centers across 4 key Western Tamil Nadu districts:
               </p>
               
               <div className="grid grid-cols-2 gap-3 pt-2">
@@ -480,7 +480,7 @@ const HomePage = () => {
               Get Wholesale Medicine Supply for Your Pharmacy
             </h2>
             <p className="text-sm text-medical-100 leading-relaxed">
-              Join dozens of registered medical shops and hospitals across Erode, Karur, Namakkal, and Salem who trust Sakthimurugan Medical Agency for daily pharmaceutical replenishment.
+              Join dozens of registered medical shops and hospitals across Erode, Karur, Namakkal, and Salem who trust SAKTHI MURUGAN MEDICAL AGENCY for daily pharmaceutical replenishment.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Link

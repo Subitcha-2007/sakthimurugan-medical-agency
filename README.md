@@ -1,4 +1,4 @@
-# 🏥 Sakthimurugan Medical Agency (SMM)
+# 🏥 SAKTHI MURUGAN MEDICAL AGENCY
 ### Professional B2B Wholesale Medicine E-Commerce & Distribution Management Platform
 
 [![Live Website](https://img.shields.io/badge/Live_Website-GitHub_Pages-success?style=for-the-badge&logo=github)](https://subitcha-2007.github.io/sakthimurugan-medical-agency/)
@@ -20,21 +20,21 @@ You can open the website directly on **any mobile phone, laptop, computer, or Wh
 - **1-Click Demo Accounts:** Switch between Wholesale Admin, Warehouse Staff, and Retail Client directly from the top navigation bar or the Login page!
 
 ```
-┌─────────────────────────────────┐           ┌───────────────────────────────────┐
-│        Vercel (Frontend)        │           │          Render (Backend)         │
-│  https://<your-app>.vercel.app  │ ────────► │ https://<backend>.onrender.com/api│
-│  - React 18 + Vite              │  HTTPS    │ - Express REST API                │
-│  - Tailwind CSS + Lucide Icons  │  + JWT    │ - Dynamic CORS                    │
-│  - Client Routing & SPA         │           │ - Automated Database Seeder       │
-└─────────────────────────────────┘           └─────────────────┬─────────────────┘
-                                                                │
-                                                                ▼
-                                              ┌───────────────────────────────────┐
-                                              │      MongoDB Cloud Database       │
-                                              │ - Atlas Cluster / Embedded Engine │
-                                              │ - Drug License & KYC Records      │
-                                              │ - Wholesale Orders & Invoices     │
-                                              └───────────────────────────────────┘
+┌──────────────────────────────────────────────┐           ┌───────────────────────────────────┐
+│        GitHub Pages (Static Frontend)        │           │     Render (Optional Backend)     │
+│  subitcha-2007.github.io/sakthimurugan-...   │ ────────► │ https://<backend>.onrender.com/api│
+│  - React 18 + Vite + HashRouter + 404.html   │  HTTPS    │ - Express REST API                │
+│  - Built-in Standalone B2B Fallback Engine   │  + JWT    │ - Dynamic CORS                    │
+│  - Zero 403/404, Mobile & WhatsApp Ready     │           │ - Automated Database Seeder       │
+└──────────────────────────────────────────────┘           └─────────────────┬─────────────────┘
+                                                                             │
+                                                                             ▼
+                                                           ┌───────────────────────────────────┐
+                                                           │      MongoDB Cloud Database       │
+                                                           │ - Atlas Cluster / Embedded Engine │
+                                                           │ - Drug License & KYC Records      │
+                                                           │ - Wholesale Orders & Invoices     │
+                                                           └───────────────────────────────────┘
 ```
 
 ---
