@@ -667,7 +667,7 @@ export const handleMockRequest = async (config) => {
       });
     }
     const cart = buildCartObject(items);
-    saveSafe('smm_cart_v2', cart.items);
+    safeSave('smm_cart_v2', cart.items);
     return { status: 200, data: { success: true, cart, message: `${med.name} added to wholesale cart!` } };
   }
 
@@ -679,7 +679,7 @@ export const handleMockRequest = async (config) => {
       target.quantity = Math.max(1, Number(data.quantity || 1));
     }
     const cart = buildCartObject(items);
-    saveSafe('smm_cart_v2', cart.items);
+    safeSave('smm_cart_v2', cart.items);
     return { status: 200, data: { success: true, cart } };
   }
 
@@ -687,12 +687,12 @@ export const handleMockRequest = async (config) => {
     const itemId = path.split('/')[3];
     const items = safeRead('smm_cart_v2', []).filter((i) => i._id !== itemId);
     const cart = buildCartObject(items);
-    saveSafe('smm_cart_v2', cart.items);
+    safeSave('smm_cart_v2', cart.items);
     return { status: 200, data: { success: true, cart } };
   }
 
   if (path === '/cart' && method === 'delete') {
-    saveSafe('smm_cart_v2', []);
+    safeSave('smm_cart_v2', []);
     return { status: 200, data: { success: true, cart: buildCartObject([]) } };
   }
 
@@ -787,7 +787,7 @@ export const handleMockRequest = async (config) => {
     invoices.unshift(newInvoice);
     saveStoredOrders(orders);
     saveStoredInvoices(invoices);
-    saveSafe('smm_cart_v2', []);
+    safeSave('smm_cart_v2', []);
 
     return {
       status: 201,
