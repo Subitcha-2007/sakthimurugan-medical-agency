@@ -39,7 +39,6 @@ const MedicineCard = ({ medicine }) => {
             }}
             alt={medicine.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
           />
 
           {/* Discount Margin Badge */}

@@ -84,19 +84,19 @@ const Navbar = () => {
         </div>
 
         {/* Main Header Row */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
             
             {/* Logo & Brand Name */}
-            <Link to="/" title="SAKTHI MURUGAN MEDICAL AGENCY" className="flex items-center gap-3 flex-shrink-0 group">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-medical-600 to-medical-800 flex items-center justify-center text-white shadow-md shadow-medical-600/20 group-hover:scale-105 transition-transform">
-                <Pill className="w-7 h-7 rotate-45" />
+            <Link to="/" title="SAKTHI MURUGAN MEDICAL AGENCY" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-medical-600 to-medical-800 flex items-center justify-center text-white shadow-md shadow-medical-600/20 group-hover:scale-105 transition-transform flex-shrink-0">
+                <Pill className="w-5 h-5 sm:w-7 sm:h-7 rotate-45" />
               </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">
+              <div className="flex flex-col min-w-0">
+                <span className="font-extrabold text-sm sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight whitespace-nowrap">
                   SAKTHI MURUGAN
                 </span>
-                <span className="text-[11px] font-bold tracking-wider text-medical-600 dark:text-medical-400 uppercase">
+                <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-medical-600 dark:text-medical-400 uppercase whitespace-nowrap">
                   MEDICAL AGENCY &bull; Erode
                 </span>
               </div>
@@ -125,11 +125,11 @@ const Navbar = () => {
             </div>
 
             {/* Right Action Icons */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
               {/* Delivery Availability Button */}
               <button
                 onClick={() => setIsPincodeModalOpen(true)}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-medical-600 dark:hover:text-medical-400 bg-slate-100 dark:bg-slate-800 hover:bg-medical-50 dark:hover:bg-medical-950/40 rounded-xl border border-slate-200 dark:border-slate-700 transition"
+                className="hidden md:flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-medical-600 dark:hover:text-medical-400 bg-slate-100 dark:bg-slate-800 hover:bg-medical-50 dark:hover:bg-medical-950/40 rounded-xl border border-slate-200 dark:border-slate-700 transition"
                 title="Check Regional Delivery Service"
               >
                 <MapPin className="w-4 h-4 text-rose-500 flex-shrink-0" />
@@ -140,7 +140,7 @@ const Navbar = () => {
               <button
                 onClick={toggleTheme}
                 aria-label="Toggle Dark / Light Theme"
-                className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="hidden sm:inline-flex p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
               >
                 {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
@@ -149,7 +149,7 @@ const Navbar = () => {
               {/* Wholesale Cart */}
               <Link
                 to="/cart"
-                className="relative p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-medical-950/50 hover:text-medical-600 dark:hover:text-medical-400 transition"
+                className="relative p-2 sm:p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-medical-950/50 hover:text-medical-600 dark:hover:text-medical-400 transition"
                 title="Wholesale Cart"
               >
                 <ShoppingCart className="w-5 h-5" />
@@ -161,7 +161,7 @@ const Navbar = () => {
               </Link>
 
               {/* Instant 1-Click Demo Switcher */}
-              <div className="relative">
+              <div className="relative hidden md:block">
                 <button
                   type="button"
                   onClick={() => setIsDemoDropdownOpen(!isDemoDropdownOpen)}
@@ -344,16 +344,16 @@ const Navbar = () => {
                   )}
                 </div>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <Link
                     to="/login"
-                    className="px-3 py-2 text-xs sm:text-sm font-bold text-medical-700 dark:text-medical-300 hover:text-medical-800 bg-medical-50 dark:bg-medical-950/50 rounded-xl hover:bg-medical-100 transition whitespace-nowrap"
+                    className="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold text-medical-700 dark:text-medical-300 hover:text-medical-800 bg-medical-50 dark:bg-medical-950/50 rounded-xl hover:bg-medical-100 transition whitespace-nowrap"
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/register"
-                    className="px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-medical-600 hover:bg-medical-700 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
+                    className="hidden sm:inline-flex px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-medical-600 hover:bg-medical-700 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
                   >
                     Register Shop
                   </Link>
@@ -426,16 +426,25 @@ const Navbar = () => {
               </button>
             </form>
 
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                setIsPincodeModalOpen(true);
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-medium text-sm"
-            >
-              <MapPin className="w-4 h-4 text-rose-500" />
-              <span>Check Delivery Availability</span>
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsPincodeModalOpen(true);
+                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-medium text-xs"
+              >
+                <MapPin className="w-4 h-4 text-rose-500" />
+                <span>Check Pincode</span>
+              </button>
+              <button
+                onClick={() => toggleTheme()}
+                className="flex items-center justify-center gap-1.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-medium text-xs"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+                <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+              </button>
+            </div>
 
             <div className="flex flex-col space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm">
               <Link
